@@ -1,0 +1,91 @@
+* { box-sizing: border-box }
+body { margin: 0; color: #192741; font: 16px/1.55 "Malgun Gothic", sans-serif; letter-spacing: -.025em }
+.wrap { width: min(960px, 100% - 40px); margin: auto }
+header { border-bottom: 1px solid #e7ebf2 }
+header .wrap, header strong, .heading, .summary, .meta, .actions, footer {
+  display: flex; align-items: center; gap: 10px
+}
+header .wrap, .heading { justify-content: space-between }
+header .wrap { min-height: 76px }
+header strong { font-size: 20px; letter-spacing: -.06em }
+time, .summary, #empty p, .meta { color: #586981; font-size: 14px }
+.heading { margin-top: 48px }
+h1, h2, p { margin: 0 }
+h1 { font-size: 32px; letter-spacing: -.06em }
+h2 { font-size: 19px }
+.summary { margin: 10px 0 28px; gap: 16px }
+progress { appearance: none; height: 7px; width: 112px; border: none; background: #e8eef8; border-radius: 8px; overflow: hidden }
+progress::-webkit-progress-bar { background: #e8eef8 }
+progress::-webkit-progress-value { background: #285deb }
+button, input, select, textarea {
+  font: inherit; font-size: 15px; color: inherit; background: white;
+  border: 1px solid #cad4e3; border-radius: 9px; padding: 10px 12px;
+  min-width: 0; min-height: 44px
+}
+button, select, input[type=checkbox] { cursor: pointer }
+button { font-weight: 600; padding: 9px 18px }
+button:hover { background: #eff5ff }
+button:disabled { opacity: .55; cursor: default }
+.primary { background: #285deb; color: white; border-color: transparent }
+.primary:hover { background: #1647c8 }
+#add span { font-size: 20px; line-height: 1; vertical-align: -1px }
+:focus-visible { outline: 3px solid #1957d5; outline-offset: 3px }
+#toolbar {
+  display: flex; flex-wrap: wrap; gap: 14px; padding: 20px;
+  border: 1px solid #e2e9f5; border-radius: 16px; background: #f6f9fe
+}
+label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; color: #41526c; min-width: 0 }
+label > * { font-weight: 400; color: #192741; width: 100% }
+#toolbar label { flex: 1 1 130px }
+#toolbar label:first-child { flex: 2 1 238px }
+#search {
+  padding-left: 38px;
+  background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='19' height='19' fill='none' stroke='%23647a95' stroke-width='1.8'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E") no-repeat 12px center
+}
+#empty { text-align: center; padding: 64px 0 }
+#empty h2 { margin: 12px 0 6px }
+#empty p { word-break: keep-all }
+#items { display: grid; gap: 12px; margin: 22px 0 0 }
+.todo-card {
+  display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 14px;
+  padding: 22px; border: 1px solid #dce4f0; border-radius: 14px;
+  box-shadow: 0 3px 10px #203b7008; overflow-wrap: anywhere
+}
+.todo-card h2 { font-size: 17px }
+.todo-card p { white-space: pre-wrap; margin-top: 5px; color: #52627b; font-size: 15px }
+.done h2 { text-decoration: line-through; color: #68768d }
+input[type=checkbox] { width: 21px; height: 21px; min-height: 0; accent-color: #285deb; margin: 3px 0 }
+.meta { flex-wrap: wrap; margin-top: 12px; font-size: 13px }
+.meta span:first-child, .meta strong { padding: 2px 9px; border-radius: 6px; font-weight: 600 }
+.high { color: #944800; background: #fff1da }
+.normal { color: #254db6; background: #edf3ff }
+.low { background: #edf2f6 }
+.overdue, [role=alert] { color: #b51e34 }
+strong.overdue { background: #fff0f1 }
+.actions { align-self: start; gap: 4px }
+.actions button { font-size: 14px; color: #4c607c; padding: 8px 10px; border: none }
+.actions button:last-child:hover { background: #fff1f1; color: #a41f32 }
+#editor {
+  color: inherit; border: none; padding: 26px; border-radius: 18px; width: min(460px, 92vw);
+  max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 70px #0a204738
+}
+#editor::backdrop { background: #0f203d66 }
+#editor label { margin-top: 16px }
+textarea { resize: vertical }
+footer { justify-content: end; margin-top: 24px }
+[role=alert]:not(:empty) { display: block; margin: 8px 0; font-size: 14px }
+[aria-invalid] { border-color: #b51e34 }
+@media (max-width: 639px) {
+  header .wrap { min-height: 62px }
+  header strong { font-size: 17px; gap: 6px }
+  time { font-size: 12px }
+  .heading { margin-top: 28px }
+  h1 { font-size: 26px }
+  #toolbar { display: grid; grid-template-columns: minmax(0,1fr); padding: 15px; gap: 10px }
+  #toolbar label { grid-template-columns: 65px minmax(0,1fr); align-items: center }
+  #empty { padding: 24px 0 }
+  #empty svg { width: 116px }
+  .todo-card { grid-template-columns: auto minmax(0,1fr); padding: 15px; gap: 10px }
+  .actions { grid-column: 2; justify-content: end }
+  #editor { padding: 20px }
+}

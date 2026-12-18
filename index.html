@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>체크노트 · 할 일 관리</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="todo-store.js"></script>
+  <script defer src="todo-list.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div id="todo-app">
+    <header><div class="wrap">
+      <strong><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="10" fill="#285deb"/>
+        <path d="m8 16 5 5 11-11" stroke="white" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>체크노트</strong>
+      <time id="date"></time>
+    </div></header>
+    <main class="wrap">
+      <div class="heading">
+        <h1>내 할 일</h1>
+        <button id="add" class="primary"><span aria-hidden="true">＋</span> 할 일 추가</button>
+      </div>
+      <div class="summary">
+        <span id="count"></span>
+        <progress aria-label="전체 완료율" max="1" value="0"></progress>
+      </div>
+      <p id="notice" role="alert"></p>
+      <section id="toolbar" aria-label="검색 및 목록 설정">
+        <label>검색<input id="search" type="search" placeholder="제목 또는 설명 검색"></label>
+        <label>상태<select id="status">
+          <option value="all">전체</option><option value="open">미완료</option><option value="done">완료</option>
+        </select></label>
+        <label>우선순위<select id="priority">
+          <option value="all">전체</option><option value="high">높음</option><option value="normal">보통</option><option value="low">낮음</option>
+        </select></label>
+        <label>마감일<select id="due">
+          <option value="all">전체</option><option value="today">오늘</option><option value="week">이번 주</option>
+          <option value="overdue">기한 초과</option><option value="none">마감일 없음</option>
+        </select></label>
+        <label>정렬<select id="sort">
+          <option value="due">마감일순</option><option value="newest">최신 등록순</option><option value="priority">우선순위순</option>
+        </select></label>
+      </section>
+      <div id="items"></div>
+      <section id="empty" aria-live="polite">
+        <svg viewBox="0 0 180 132" width="164" aria-hidden="true">
+          <ellipse cx="90" cy="120" rx="68" ry="6" fill="#edf3ff"/>
+          <circle cx="90" cy="66" r="56" fill="#f1f6ff"/>
+          <g transform="rotate(-10 90 65)">
+            <rect x="54" y="19" width="76" height="98" rx="10" fill="#3d72ef"/>
+            <rect x="60" y="25" width="64" height="85" rx="5" fill="white"/>
+            <rect x="76" y="14" width="32" height="16" rx="6" fill="#96baff"/>
+            <path d="M89 48h24M89 68h24M89 88h15" stroke="#cbdcff" stroke-width="5" stroke-linecap="round"/>
+            <path d="m69 47 4 4 7-8m-11 24 4 4 7-8" fill="none" stroke="#386cf0" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="74" cy="88" r="5" stroke="#ccdcff" stroke-width="2" fill="white"/>
+          </g>
+          <g transform="rotate(33 135 80)">
+            <rect x="128" y="43" width="14" height="62" rx="3" fill="#ffbe47"/>
+            <path d="M128 100h14l-7 15z" fill="#ffd999"/><path d="M132 109h6l-3 6z" fill="#263c67"/>
+            <rect x="128" y="43" width="14" height="10" rx="3" fill="#ff856f"/>
+          </g>
+          <path d="M30 36v14m-7-7h14m105-23v10m-5-5h10" stroke="#83aaff" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="39" cy="93" r="4" fill="#ffc85c"/>
+        </svg>
+        <h2></h2><p></p>
+      </section>
+    </main>
+    <dialog id="editor" aria-labelledby="editor-title">
+      <form novalidate>
+        <h2 id="editor-title">할 일 추가</h2>
+        <label>제목<input name="title" required maxlength="100" autofocus placeholder="무엇을 해야 하나요?" aria-describedby="title-error"></label>
+        <small id="title-error" role="alert"></small>
+        <label>설명<textarea name="description" maxlength="1000" rows="4" placeholder="세부 내용을 입력하세요" aria-describedby="description-error"></textarea></label>
+        <small id="description-error" role="alert"></small>
+        <label>마감일<input name="dueDate" type="date" min="0001-01-01" max="9999-12-31" aria-describedby="dueDate-error"></label>
+        <small id="dueDate-error" role="alert"></small>
+        <label>우선순위<select name="priority" aria-describedby="priority-error">
+          <option value="high">높음</option><option value="normal" selected>보통</option><option value="low">낮음</option>
+        </select></label>
+        <small id="priority-error" role="alert"></small>
+        <p id="save-error" role="alert"></p>
+        <footer><button type="button" id="cancel">취소</button><button class="primary" type="submit">저장</button></footer>
+      </form>
+    </dialog>
+  </div>
+</body>
+</html>

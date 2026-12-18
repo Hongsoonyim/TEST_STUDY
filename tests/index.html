@@ -5,10 +5,35 @@
   <title>할 일 앱 테스트</title>
   <script defer src="../todo-store.js"></script>
   <script defer src="../todo-list.js"></script>
+  <script defer src="../app.js"></script>
   <script defer src="tests.js"></script>
 </head>
 <body>
   <h1>할 일 앱 테스트</h1>
   <pre id="results" role="status">검사 중…</pre>
+  <template id="fixture">
+    <section>
+      <button id="add">추가</button><time id="date"></time><span id="count"></span><progress></progress>
+      <p id="notice" role="alert"></p>
+      <div id="toolbar">
+        <input id="search">
+        <select id="status"><option>all</option><option>done</option><option>open</option></select>
+        <select id="priority"><option>all</option><option>high</option></select>
+        <select id="due"><option>all</option><option>overdue</option></select>
+        <select id="sort"><option>due</option><option>newest</option></select>
+      </div>
+      <div id="items"></div><section id="empty"><h2></h2><p></p></section>
+      <dialog id="editor">
+        <form novalidate>
+          <h2 id="editor-title"></h2>
+          <input name="title"><small id="title-error" role="alert"></small>
+          <textarea name="description"></textarea><input type="date" name="dueDate">
+          <select name="priority"><option>normal</option><option>high</option></select>
+          <p id="save-error" role="alert"></p>
+          <button id="cancel" type="button">취소</button><button type="submit">저장</button>
+        </form>
+      </dialog>
+    </section>
+  </template>
 </body>
 </html>

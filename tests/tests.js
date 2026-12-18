@@ -128,8 +128,79 @@ function runListTests() {
   check("원본 유지", JSON.stringify(items) === before);
 }
 
+async function runUiTests() {
+  const root = document.querySelector("#fixture").content.firstElementChild.cloneNode(true);
+  document.body.append(root);
+  const get = selector => root.querySelector(selector);
+  const fields = get("form").elements;
+  const submit = () => get("button[type=submit]").click();
+  let raw = null;
+  let blocked = true;
+  const storage = () => ({
+    getItem: () => raw,
+    setItem(key, value) {
+      if (blocked) throw Error("쓰기 차단");
+      raw = value;
+    }
+  });
+  const originalConfirm = window.confirm;
+  try {
+    TodoApp.mount(root, storage, () => new Date(2026, 11, 30, 12));
+    get("#add").click();
+    fields.title.value = "  ";
+    submit();
+    check("공백 제목 오류", get("#title-error").textContent && document.activeElement === fields.title && !raw);
+    fields.title.value = "<b>보고서</b>";
+    fields.description.value = "Beta";
+    fields.dueDate.value = "2026-12-29";
+    submit();
+    check("저장 실패 입력 유지", get("#editor").open && get("#save-error").textContent &&
+      fields.title.value === "<b>보고서</b>" && fields.description.value === "Beta" && !raw);
+    blocked = false;
+    submit();
+    check("재시도와 문자 그대로 출력", !get("#editor").open && !get("#items b") &&
+      get("#items h2").textContent === "<b>보고서</b>" && get(".overdue"));
+    get("#add").click();
+    fields.title.value = "두 번째";
+    submit();
+    get("#sort").value = "newest";
+    get("#sort").dispatchEvent(new Event("change"));
+    get(".actions button").click();
+    fields.title.value = "수정됨";
+    submit();
+    check("정렬 후 수정 대상", get(".todo-card").dataset.id === "2" &&
+      JSON.parse(raw).items[1].title === "수정됨");
+    const before = raw;
+    get(".actions button").click();
+    fields.title.value = "취소할 값";
+    get("#cancel").click();
+    check("수정 취소", raw === before && get("#items h2").textContent === "수정됨");
+    const box = () => get('[data-id="1"] input');
+    blocked = true;
+    box().click();
+    check("체크 복원", !box().checked && raw === before && get("#notice").textContent);
+    window.confirm = () => true;
+    get(".actions button:last-child").click();
+    check("삭제 실패 복구", get('[data-id="2"]') && raw === before);
+    blocked = false;
+    box().click();
+    check("완료 후 경고 제거", box().checked && !get(".overdue") && !get("#notice").textContent);
+    get("#search").value = "beta";
+    get("#search").dispatchEvent(new Event("input"));
+    get("#status").value = "open";
+    get("#status").dispatchEvent(new Event("change"));
+    check("검색과 상태 교집합", !get(".todo-card") && !get("#empty").hidden);
+    get("#status").value = "done";
+    get("#status").dispatchEvent(new Event("change"));
+    check("완료 검색", box().checked && get("#empty").hidden);
+  } finally {
+    window.confirm = originalConfirm;
+    root.remove();
+  }
+}
+
 async function runTests() {
-  for (const suite of [runStoreTests, runListTests]) {
+  for (const suite of [runStoreTests, runListTests, runUiTests]) {
     try {
       await suite();
     } catch (error) {
