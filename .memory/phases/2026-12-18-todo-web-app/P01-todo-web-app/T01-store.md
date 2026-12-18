@@ -75,4 +75,4 @@ Task: T01-store
 ## Progress
 - [x] 구현 완료
 - [x] 검증 통과 (Chrome, 통과 40건, 실패 0건)
-- commit: pending
+- commit: 4b3961d
