@@ -87,8 +87,49 @@ function runStoreTests() {
   }
 }
 
+function runListTests() {
+  const { localDay, isOverdue, select } = window.TodoList;
+  const today = "2026-12-30";
+  const yesterday = "2026-12-29";
+  const todo = (id, dueDate, priority = "normal", completed = false) => ({
+    id, title: "Task " + id, description: "", dueDate, priority, completed
+  });
+  const ids = (items, query, day = today) => select(items, query, day).map(item => item.id).join(",");
+  check("현지 자정 직후", localDay(new Date(2026, 0, 2, 0, 1)) === "2026-01-02");
+
+  const dates = ["2026-12-27", "2026-12-28", today, "2027-01-03", "2027-01-04", null];
+  const calendar = dates.map((date, i) => todo(i + 1, date, "normal", date === today));
+  for (const day of [today, dates[1], dates[3]]) {
+    check("연말 주간 범위 " + day, ids(calendar, { due: "week" }, day) === "2,4,3");
+  }
+  check("오늘 완료 포함", ids(calendar, { due: "today" }) === "3");
+  check("기한 초과 목록", ids(calendar, { due: "overdue" }) === "1,2");
+
+  const items = [
+    todo(1, today, "low"), todo(2, null, "high"),
+    todo(3, yesterday, "high", true), todo(4, today)
+  ];
+  items[3].description = "Review Notes";
+  const before = JSON.stringify(items);
+  check("어제 미완료만 경고", isOverdue(todo(5, yesterday), today) &&
+    items.every(item => !isOverdue(item, today)));
+  check("기한 없음", ids(items, { due: "none" }) === "2");
+  check("설명 부분 검색", ids(items, { text: "  VIEW n  " }) === "4");
+  check("제목 부분 검색", ids(items, { text: "SK 1" }) === "1");
+  check("조건 교집합", ids(items, {
+    text: "task", status: "open", priority: "high", due: "none"
+  }) === "2");
+  check("완료 필터", ids(items, { status: "done" }) === "3");
+  check("조건 불일치", ids(items, { status: "open", priority: "high", due: "today" }) === "");
+  check("완료는 기한 초과 제외", ids(items, { due: "overdue" }) === "");
+  check("기본 기한순", ids(items, {}) === "4,1,2,3");
+  check("최신순", ids(items, { sort: "newest" }) === "4,2,1,3");
+  check("우선순위순", ids(items, { sort: "priority" }) === "2,4,1,3");
+  check("원본 유지", JSON.stringify(items) === before);
+}
+
 async function runTests() {
-  for (const suite of [runStoreTests]) {
+  for (const suite of [runStoreTests, runListTests]) {
     try {
       await suite();
     } catch (error) {
